@@ -1,4 +1,4 @@
-.PHONY: build test test-coverage lint clean install snapshot
+.PHONY: build test test-coverage lint clean install snapshot security
 
 build:
 	go build -o kube-lens .
@@ -21,3 +21,7 @@ install:
 
 snapshot:
 	goreleaser release --snapshot --clean
+
+security:
+	gosec ./...
+	govulncheck ./...
